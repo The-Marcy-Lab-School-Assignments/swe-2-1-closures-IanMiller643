@@ -17,7 +17,7 @@ What are the core principles of encapsulation in object-oriented programming?
 
 ### Response 1
 
-Your response here...
+In **object-oriented programming**, instead of keeping data seperate from the functionality of the program like we would with **functional programming**, we encapsulate those two things together. **Encapsulation** is when we combine data and the methods that work with that data together into one object.
 
 ---
 
@@ -39,7 +39,16 @@ First, define what a **closure** is in your own words and then explain how this 
 
 ### Response 2
 
-Your response here...
+A **closure** is a **function** that has access to its **surrounding scope** even after the function is executed outside of that scope. When an **outer function** returns an **inner function**, the inner function will still have access to the data within the outer function even after it has been executed, which creates closure.
+
+```js
+const multiplyNumsBy = (nums, multiplier) => {
+  return nums.map((num) => num * multiplier);
+};
+
+const multiplesOfFive = multiplyNumsBy([1,2,3,4], 5); // [5, 10, 15, 20]
+```
+In the example above, the **outer function** `multiplyNumsBy` has the **parameter** `multiplier` which is being access by the **inner anonymous function** within the `map()` method. Normally we wouldn't be able to access the **argument** passed into `multiplier` once the `multiplyNumsBy` function has been executed. Closure however allows the anonymous function to continue accessing it.
 
 ---
 
@@ -72,8 +81,10 @@ First, define the `this` keyword.
 
 Then, explain why the `makeNoise` method is not working (why are `this.name` and `this.species` returning `undefined`?).
 
-Finally, update the code snippet above to fix it.
+Finally, update the code snippet above to fix it. 
 
 ### Response 3
 
-Your response here...
+The `this` **keyword** refers to the context in which it is being used. When a **method** is being **invoked** on an object, `this` refers to the object invoking the method.
+
+In the example, the `makeNoise` method isn't working because an **arrow function** is being used instead of a **regular function**. The `this` keyword inherits its vzalue from **global scope** when used in an arrow function. Since `this` isn't refering to the **object** here, `this.name` and `this.species` returns `undefined`.
